@@ -4,14 +4,17 @@ Last updated: 2026-12-01
 
 ## Approved Starship release — 2026-12-01
 
-User approved committing, pushing and merging the preferred Starship into main.
+Release `f847093` is committed, merged and pushed to `origin/main`.
+User approved promoting the preferred Starship on 2026-12-01.
 `codex/starship-integration` combines the earlier protected ship fixes/project
 choices with experimental art commit `fa0a179`. Release includes editable
 Blender scenes/generator, architecture GLB, hybrid React workspaces and shared
-read-only mission data. After merge, Phase 8 starts from this primary project
+read-only mission data. Phase 8 starts from this primary project
 on main; the experimental worktree is historical. Saved workspace records stay
 fixtures until real agents intentionally populate/select fresh missions.
 No live trading or new agent runtime is enabled. See STARSHIP_HANDOFF.md.
+Final smoke check: dashboard and showroom HTTP 200; fixture endpoint HTTP 200
+with simulated=true, NO_ACTION and zero paper orders.
 Release verification: integrated production build/TypeScript, ESLint, five web
 tests and diff checks passed on 2026-12-01. Credential scan found no local
 privileged values in the 38 changed release files. Cloud duplicate files and

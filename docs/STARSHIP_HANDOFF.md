@@ -4,21 +4,24 @@ Current acceptance status is authoritative in `docs/STARSHIP_CHECKPOINTS.md`.
 Checkpoints 1–4 are complete locally. Ready for Phase 8 Research Agent.
 No autonomous agent runtime has been implemented.
 
+Release `f847093` is merged and pushed to `origin/main` as of 2026-12-01.
+Use the primary project on `main` for the Phase 8 handoff.
+
 ## Where work lives
 
 - Primary project (approved ship integration target): `/Users/kaedinvizitiu/Documents/Financial Tracker`.
 - Experimental worktree: `/Users/kaedinvizitiu/Documents/Financial Tracker Starship Experimental`.
 - Approved for commit, push and merge by the user on 2026-12-01.
 - Release branch: `codex/starship-integration`; original art commit: `fa0a179`.
-- After release merge, begin Phase 8 from `main` in the primary project.
+- Begin Phase 8 from `main` in the primary project.
   Experimental worktree remains as historical scratch work; preserve its
   untracked variants/backups. Do not use its older status as authoritative.
 - Runtime/dependencies/build output: `~/.local/share/financial-tracker/starship-web`.
-- Run from the primary project after merge: `bash scripts/starship-web.sh build`, then
+- Run from the primary project: `bash scripts/starship-web.sh build`, then
   `bash scripts/starship-web.sh start`. Development: same script with `dev`.
 - Port 3011, route `/showroom`. Wrapper synchronizes current source and GLB.
 - Permanent pnpm store: `~/.local/share/financial-tracker/pnpm-store`.
-- Runtime lock matches workspace web resolutions. See experimental
+- Runtime lock matches workspace web resolutions. See
   `docs/LOCAL_STARSHIP_RUNTIME.md` and `scripts/starship-runtime-lock.cjs`.
 - Stop the server before building, then restart; do not build under a running
   production preview. Source scenes, generator and generated GLB are included in the release.
@@ -86,7 +89,7 @@ overnight evidence/news hourly where source terms and caching permit. The old
 AGENTS initial end-of-day note is superseded by that later decision. Scheduling
 and bots are not yet operational; do not label fixture activity as live.
 
-The experimental mission endpoint deliberately reads ONLY the fixed AMD test.
+The current mission endpoint deliberately reads ONLY the fixed AMD test.
 Phase 8 must intentionally add real-mission selection/read paths and distinguish
 fixture history from fresh evidence. Preserve the old conventional dashboard.
 Do not turn agent LLM output into risk enforcement or execution authority.
