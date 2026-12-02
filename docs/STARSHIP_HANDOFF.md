@@ -1,4 +1,4 @@
-# Starship handoff — 2026-11-27
+# Starship handoff — 2026-12-01
 
 Current acceptance status is authoritative in `docs/STARSHIP_CHECKPOINTS.md`.
 Checkpoints 1–4 are complete locally. Ready for Phase 8 Research Agent.
@@ -6,18 +6,22 @@ No autonomous agent runtime has been implemented.
 
 ## Where work lives
 
-- Protected original: `/Users/kaedinvizitiu/Documents/Financial Tracker`.
+- Primary project (approved ship integration target): `/Users/kaedinvizitiu/Documents/Financial Tracker`.
 - Experimental worktree: `/Users/kaedinvizitiu/Documents/Financial Tracker Starship Experimental`.
-- Branch: `codex/starship-experimental`. Changes are uncommitted; do not merge.
+- Approved for commit, push and merge by the user on 2026-12-01.
+- Release branch: `codex/starship-integration`; original art commit: `fa0a179`.
+- After release merge, begin Phase 8 from `main` in the primary project.
+  Experimental worktree remains as historical scratch work; preserve its
+  untracked variants/backups. Do not use its older status as authoritative.
 - Runtime/dependencies/build output: `~/.local/share/financial-tracker/starship-web`.
-- Run from experimental worktree: `bash scripts/starship-web.sh build`, then
+- Run from the primary project after merge: `bash scripts/starship-web.sh build`, then
   `bash scripts/starship-web.sh start`. Development: same script with `dev`.
 - Port 3011, route `/showroom`. Wrapper synchronizes current source and GLB.
 - Permanent pnpm store: `~/.local/share/financial-tracker/pnpm-store`.
 - Runtime lock matches workspace web resolutions. See experimental
   `docs/LOCAL_STARSHIP_RUNTIME.md` and `scripts/starship-runtime-lock.cjs`.
 - Stop the server before building, then restart; do not build under a running
-  production preview. Source and generated GLB remain uncommitted.
+  production preview. Source scenes, generator and generated GLB are included in the release.
 
 ## Approved direction
 
@@ -55,8 +59,7 @@ Build/TypeScript, ESLint, five web tests and diff check passed. Browser tested
 1280×800 and 390×844, no horizontal overflow, panel placement/focus, all bay
 controls, Research agent raycast, full orbit/max zoom, airlock, actuator pause,
 reduced motion, missing-model and missing-configuration recovery, and shared
-recorded fixture on dashboard. Local rendering measured 60 fps. The experimental STATUS keeps its earlier snapshot plus a pointer to the
-authoritative docs in the protected main worktree; read those first. Detailed
+recorded fixture on dashboard. Local rendering measured 60 fps. The primary project docs are authoritative. Detailed
 limits/evidence are in STARSHIP_CHECKPOINTS.md; no disabled-GPU hardware test
 or long-duration memory soak was performed.
 
@@ -93,8 +96,8 @@ Do not turn agent LLM output into risk enforcement or execution authority.
 Continue Financial Tracker with Phase 8 Research Agent. Read AGENTS.md,
 docs/STATUS.md, docs/STARSHIP_HANDOFF.md, docs/ROADMAP.md and relevant agent,
 safety and decision docs first. Pre-Phase-8 checkpoints 1–4 are complete.
-Use the documented experimental worktree/permanent runtime, preserve the
-Quantum Violet dashboard and ship, keep review local, and do not commit/merge.
+Use `main` in the primary project with its permanent runtime, preserve the
+Quantum Violet dashboard and ship, and keep optional source review local.
 Begin with the first permitted SEC filings/XBRL vertical slice and test it.
 
 Known non-blocker: R3F emits an upstream Three.Clock deprecation warning.

@@ -107,3 +107,11 @@
 - Deployment host, if any
 - Open-source license, if any
 - Final 3D spaceship design
+
+## 2026-12-01 — Approved Starship promotion
+
+The user selected the completed hybrid Starship as the preferred application
+interface and authorized commit, push and merge into main. Preserve the
+conventional Quantum Violet dashboard. Keep the three workspace categories;
+real agents will replace explicitly labeled test records with real provenance,
+reports and paper decisions in later phases.
