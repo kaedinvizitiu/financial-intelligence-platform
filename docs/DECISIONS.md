@@ -24,6 +24,23 @@
   autonomous, larger trades require approval, and live options initially
   require approval.
 - UI: Quantum Violet digital trading spaceship plus a conventional dashboard.
+- Frontend architecture is explicitly hybrid and non-negotiable: a detailed,
+  interactive Three.js/React Three Fiber spaceship is the immersive context
+  layer, while polished React 2D interfaces are the clarity and control layer.
+  Financial data must not be rendered exclusively onto 3D surfaces.
+- The 2D layer will use accessible, reusable React components with shadcn/ui,
+  21st.dev inspiration/components where appropriate, Aceternity UI patterns
+  where they genuinely fit, and a suitable charting library. These choices
+  remain subordinate to the existing Quantum Violet design system and cost,
+  license, and performance constraints.
+- The 3D and 2D layers share application state and backend data. Clicking a
+  3D console may open its corresponding 2D interface; hover and state changes
+  may provide contextual information, lighting, animation, and HUD feedback.
+  Conventional navigation must always provide an efficient path to the same
+  functionality without requiring spaceship traversal.
+- The hybrid architecture is a completion gate before expanding agent
+  functionality: the ship, dashboard, overlays, navigation, and shared state
+  must feel like one application and remain usable independently.
 - Start with a polished 2D/isometric world and a 3D futuristic starship
   interior, with the conventional dashboard remaining a separate view.
 - When implementing the full ship UI, research polished open-source

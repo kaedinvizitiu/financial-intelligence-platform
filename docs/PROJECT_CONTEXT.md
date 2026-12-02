@@ -22,6 +22,27 @@ MCP connection, but the application must continue running without Codex open.
    append-only audit history.
 6. The dashboard shows what every agent is doing and why.
 
+## Frontend architecture requirement
+
+The product uses a hybrid frontend architecture. The interactive Three.js /
+React Three Fiber starship supplies immersion, identity, spatial context, and
+agent activity. A separate premium React 2D interface supplies financial
+precision: dashboards, charts, settings, agent controls, research displays,
+portfolio information, and audit history.
+
+These layers are deeply integrated through shared application state and
+backend connections. A 3D console can open its corresponding 2D interface,
+hovering can explain equipment, camera transitions can establish context, and
+data can influence ship lighting and animation. The user must still be able to
+reach important functionality through conventional navigation without moving
+through the ship. Neither layer should be a decorative afterthought or force
+the other to carry responsibilities it is not suited for.
+
+The 2D layer should use accessible reusable React components, with shadcn/ui,
+21st.dev, Aceternity UI, and charting libraries selected only where their
+quality, license, performance, and fit are verified against the Quantum Violet
+system.
+
 ## Initial universe and cadence
 
 - Companies: Microsoft, Amazon, Nvidia, and AMD

@@ -8,6 +8,57 @@ Financial Tracker is a Quantum Violet digital trading spaceship. The user can
 navigate an interactive 2D/isometric ship or switch to a conventional dashboard.
 Both views operate on the same routes and data.
 
+## Hybrid frontend architecture
+
+This is intentionally a hybrid 3D + 2D application, not a fully 3D dashboard.
+
+### Immersive 3D environment
+
+Three.js and React Three Fiber provide the identity and spatial context:
+
+- realistic, interactive ship architecture and functional rooms;
+- animated equipment, agents, terminals, environmental shaders, and responsive
+  lighting;
+- spatial navigation, hover context, click-to-focus, and state-driven motion;
+- in-world HUD or holographic panels when they improve context without hiding
+  the ship.
+
+The 3D layer should communicate where the user is and what the agents are
+doing. It must not become the only place where financial information is
+available.
+
+### Premium 2D application interface
+
+React components provide the precise operating surface:
+
+- financial dashboards, charts, portfolio and paper-trading information;
+- settings, agent controls, research displays, reports, and audit history;
+- accessible forms, tables, filters, responsive layouts, and focused workflows.
+
+Use shadcn/ui as the accessible component foundation, draw on 21st.dev and
+Aceternity UI when a pattern genuinely fits, and select charting libraries
+based on inspectability, accessibility, license, bundle cost, and performance.
+Do not add a library merely for visual novelty.
+
+### Shared integration rules
+
+- Both layers read the same application state and protected backend APIs.
+- Clicking a 3D console can open its corresponding 2D interface or focused
+  overlay; hover can provide concise contextual information.
+- Financial and agent state may drive 3D lighting, animation, terminal status,
+  and ship activity indicators.
+- Conventional navigation always exposes important functionality without
+  requiring the user to move through the ship.
+- Camera transitions should establish context, not replace usable 2D detail.
+- WebGL failure, reduced motion, narrow screens, and keyboard navigation must
+  leave the core dashboard usable.
+- Performance and accessibility are shared quality requirements, not separate
+  polish passes.
+
+This architecture is a pre-Phase-8 completion gate. Agent implementation may
+proceed only after the ship and 2D dashboard remain visibly cohesive while
+retaining independent usability.
+
 Proposed locations:
 
 - Data Observatory: Research Agent

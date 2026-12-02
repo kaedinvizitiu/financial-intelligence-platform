@@ -92,6 +92,10 @@ events, paper-order count, and fail-closed reason.
 
 ## Phase 8: Research Agent
 
+Precondition: complete the user-approved Starship gates documented in
+`docs/STARSHIP_CHECKPOINTS.md`. Checkpoints 1–4 completed locally on 2026-11-27;
+Phase 8 is ready to begin. Additional subjective art refinements are optional.
+
 - [ ] SEC filings and XBRL
 - [ ] Historical price and volume
 - [ ] Earnings results
