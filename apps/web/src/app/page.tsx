@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useMission } from "@/lib/mission-state";
+import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import { agents } from "@/lib/agent-definitions";
 
@@ -31,17 +33,12 @@ const navItems: Array<{ label: string; icon: string; focus: Focus }> = [
 ];
 
 export default function Home() {
-  const [view, setView] = useState<ViewMode>("dashboard");
+  const router = useRouter();
+  const [view, setViewState] = useState<ViewMode>("dashboard");
+  const setView = (next: ViewMode) => { if (next === "ship") router.push("/showroom"); else setViewState(next); };
   const [focus, setFocus] = useState<Focus>("command");
-  const [trace, setTrace] = useState<MissionTrace | null>(null);
-  const [traceError, setTraceError] = useState(false);
-
-  useEffect(() => {
-    fetch(`http://127.0.0.1:8000/missions/${missionKey}`)
-      .then((response) => { if (!response.ok) throw new Error("Mission request failed"); return response.json() as Promise<MissionTrace>; })
-      .then(setTrace)
-      .catch(() => setTraceError(true));
-  }, []);
+  const { trace, status } = useMission();
+  const traceError = status === "error";
 
   function selectFocus(nextFocus: Focus, switchToDashboard = false) {
     setFocus(nextFocus);
@@ -57,7 +54,7 @@ export default function Home() {
     </aside>
     <section className="workspace">
       <header className="topbar"><div><p className="eyebrow">Captain&apos;s console / paper environment</p><h1>Good evening, Kaedin</h1></div><div className="topbar-actions"><div className="mode-switch" role="group" aria-label="View mode"><button className={view === "dashboard" ? "selected" : ""} onClick={() => setView("dashboard")} type="button">Dashboard</button><button className={view === "ship" ? "selected" : ""} onClick={() => setView("ship")} type="button">Ship view</button></div><div className="avatar" aria-label="Kaedin profile">K</div></div></header>
-      <div className="workspace-content">{view === "dashboard" ? <DashboardView trace={trace} traceError={traceError} focus={focus} onFocus={selectFocus} /> : <ShipView trace={trace} focus={focus} onFocus={selectFocus} />}</div>
+      <div className="workspace-content"><p className="section-note">Portfolio figure/chart are design previews. Mission trace is recorded simulated history.</p>{view === "dashboard" ? <DashboardView trace={trace} traceError={traceError} focus={focus} onFocus={selectFocus} /> : <ShipView trace={trace} focus={focus} onFocus={selectFocus} />}<button className="text-button" onClick={() => router.push("/showroom")}>open the experimental starship →</button></div>
     </section>
   </main>;
 }

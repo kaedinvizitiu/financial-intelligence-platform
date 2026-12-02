@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "project": {
+    "name": "financial-intelligence-platform",
+    "productType": null,
+    "stack": []
+  },
+  "sources": {
+    "tokens": [],
+    "components": [],
+    "assets": [],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "unknown",
+    "colors": {},
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "compact"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": ["Preserve Quantum Violet tokens", "Keep workspace panels below ship", "Use exactly three primary agent appearances", "Label simulated mission history explicitly", "Keep conventional dashboard usable"],
+    "avoid": ["Oversized navigation", "Panels covering ship", "Fabricated live agent activity", "Paid generation without approval"]
+  },
+  "decisions": ["21st expandable/segmented tab patterns inform compact labeled navigation composed from existing shadcn Button primitives; no community component source copied.", "Aceternity Moving Border adapted as a restrained reduced-motion-aware workspace accent.", "R3F Canvas hosts the existing Three.js controller and Blender architecture."],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    }
+  ],
+  "generatedAt": "2026-11-21T23:56:55.280Z"
+}
